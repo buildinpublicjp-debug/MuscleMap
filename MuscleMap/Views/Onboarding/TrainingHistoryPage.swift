@@ -57,43 +57,41 @@ struct ProfileInputPage: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 16) {
-                    Spacer().frame(height: 16)
+            // コンテンツが少ないので ScrollView をやめ、上下 Spacer で中央寄りに分散。
+            // 下半分がぽっかり空く「間延び」を解消する。
+            VStack(spacing: 28) {
+                Spacer(minLength: 12)
 
-                    // タイトル
-                    VStack(spacing: 6) {
-                        Text(L10n.profileInputTitle)
-                            .font(.system(size: 24, weight: .heavy))
-                            .foregroundStyle(Color.mmOnboardingTextMain)
-                            .multilineTextAlignment(.center)
+                // タイトル
+                VStack(spacing: 6) {
+                    Text(L10n.profileInputTitle)
+                        .font(.system(size: 24, weight: .heavy))
+                        .foregroundStyle(Color.mmOnboardingTextMain)
+                        .multilineTextAlignment(.center)
 
-                        Text(L10n.profileInputSubtitle)
-                            .font(.system(size: 14))
-                            .foregroundStyle(Color.mmOnboardingTextSub)
-                            .multilineTextAlignment(.center)
-                    }
-                    .padding(.horizontal, 24)
-                    .opacity(appeared ? 1 : 0)
-                    .offset(y: appeared ? 0 : 20)
-
-                    // 筋肉マップミニビュー（経験レベルで色が変わる）
-                    MuscleMapView(muscleStates: experienceMapStates)
-                        .frame(height: 100)
-                        .frame(maxWidth: 240)
-                        .frame(maxWidth: .infinity)
-                        .animation(.spring(response: 0.4, dampingFraction: 0.8), value: selectedExperience)
-                        .opacity(appeared ? 1 : 0)
-
-                    // セクション1: トレーニング経験（横並び4択）
-                    experienceSection
-
-                    // セクション2: ニックネーム
-                    nicknameSection
+                    Text(L10n.profileInputSubtitle)
+                        .font(.system(size: 14))
+                        .foregroundStyle(Color.mmOnboardingTextSub)
+                        .multilineTextAlignment(.center)
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 16)
+
+                // 筋肉マップ（経験レベルで色が変わる主役ビジュアル。短い画面の主役として大きめに）
+                MuscleMapView(muscleStates: experienceMapStates)
+                    .frame(height: 160)
+                    .frame(maxWidth: 260)
+                    .frame(maxWidth: .infinity)
+                    .animation(.spring(response: 0.4, dampingFraction: 0.8), value: selectedExperience)
+
+                // セクション1: トレーニング経験（横並び4択）
+                experienceSection
+
+                // セクション2: ニックネーム
+                nicknameSection
+
+                Spacer(minLength: 12)
             }
+            .padding(.horizontal, 24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .opacity(appeared ? 1 : 0)
             .offset(y: appeared ? 0 : 20)
 
