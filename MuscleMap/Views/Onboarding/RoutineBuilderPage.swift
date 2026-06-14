@@ -8,7 +8,7 @@ struct RoutineBuilderPage: View {
 
     @State private var days: [RoutineDay] = []
     @State private var selectedDayIndex: Int = 0
-    @State private var confirmedUpToDay: Int = 0  // Day確認フロー: 0=Day1のみ閲覧可
+    @State private var confirmedUpToDay: Int = 0  // initializeDays() で全 Day 開放（確認4連打を廃止）
     @State private var headerAppeared = false
     @State private var selectedExerciseDefinition: ExerciseDefinition?
     @State private var showingExercisePicker = false
@@ -105,11 +105,12 @@ struct RoutineBuilderPage: View {
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Color.mmOnboardingTextSub)
 
-                let isLastDay = selectedDayIndex >= days.count - 1
                 let allConfirmed = confirmedUpToDay >= days.count - 1
 
-                if isLastDay && allConfirmed {
-                    // 最終Day確認済み → 「このメニューで始める」
+                // オンボ短縮: 全 Day 開放済みなら、どの Day 表示中でも常に「始める」を出す。
+                // 「最後の Day を表示するまで始められない」制約（= 確認 4 連打の正体）を撤廃。
+                if allConfirmed {
+                    // 「このメニューで始める」
                     Button {
                         HapticManager.mediumTap()
                         let routine = UserRoutine(days: days, createdAt: Date())
@@ -500,6 +501,10 @@ struct RoutineBuilderPage: View {
         }
 
         days = result
+        // オンボ短縮: Day を 1 つずつ「確認する」4 連打を廃止。
+        // 最初から全 Day を開放し、CTA を「このメニューで始める」1 つにする。
+        // Day タブ / スワイプで自由に各 Day を見れる（確認の強制をやめる）。
+        confirmedUpToDay = max(0, days.count - 1)
 
         #if DEBUG
         for day in days {

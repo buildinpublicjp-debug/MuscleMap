@@ -32,6 +32,7 @@ struct OnboardingV2View: View {
     var body: some View {
         ZStack {
             Color.mmOnboardingBg.ignoresSafeArea()
+                .onAppear { Analytics.capture(Analytics.Event.onboardingStarted) }
 
             // スワイプ無効化: TabViewの代わりにZStack + カスタム遷移
             ZStack {
@@ -95,12 +96,14 @@ struct OnboardingV2View: View {
         switch page {
         case 0:
             GoalSelectionPage(currentPage: currentPage) {
+                Analytics.capture(Analytics.Event.onboardingStepCompleted, ["step": "goal"])
                 navigatingForward = true
                 currentPage = 1
             }
         case 1:
             FrequencySelectionPage(currentPage: currentPage) { frequency in
                 AppState.shared.userProfile.weeklyFrequency = frequency.rawValue
+                Analytics.capture(Analytics.Event.onboardingStepCompleted, ["step": "frequency"])
                 navigatingForward = true
                 currentPage = 2
             }
@@ -108,21 +111,25 @@ struct OnboardingV2View: View {
             LocationSelectionPage(currentPage: currentPage) { location, equipment in
                 AppState.shared.userProfile.trainingLocation = location.rawValue
                 AppState.shared.userProfile.homeEquipment = equipment.map(\.rawValue)
+                Analytics.capture(Analytics.Event.onboardingStepCompleted, ["step": "location"])
                 navigatingForward = true
                 currentPage = 3
             }
         case 3:
             ProfileInputPage {
+                Analytics.capture(Analytics.Event.onboardingStepCompleted, ["step": "profile"])
                 navigatingForward = true
                 afterProfileInput()
             }
         case 4:
             PRInputPage {
+                Analytics.capture(Analytics.Event.onboardingStepCompleted, ["step": "pr"])
                 navigatingForward = true
                 currentPage = 5
             }
         case 5:
             MenuGeneratingPage {
+                Analytics.capture(Analytics.Event.onboardingStepCompleted, ["step": "menu"])
                 navigatingForward = true
                 withAnimation(.easeInOut(duration: 0.3)) {
                     currentPage = 6
@@ -130,16 +137,21 @@ struct OnboardingV2View: View {
             }
         case 6:
             RoutineBuilderPage {
+                Analytics.capture(Analytics.Event.onboardingStepCompleted, ["step": "routine"])
                 navigatingForward = true
                 currentPage = 7
             }
         case 7:
             NotificationPermissionView {
+                Analytics.capture(Analytics.Event.onboardingStepCompleted, ["step": "notification"])
                 navigatingForward = true
                 currentPage = 8
             }
         case 8:
-            RoutineCompletionPage(onComplete: onComplete)
+            RoutineCompletionPage(onComplete: {
+                Analytics.capture(Analytics.Event.onboardingCompleted)
+                onComplete()
+            })
         default:
             EmptyView()
         }

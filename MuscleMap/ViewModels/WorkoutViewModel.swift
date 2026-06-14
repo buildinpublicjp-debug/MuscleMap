@@ -152,6 +152,9 @@ class WorkoutViewModel {
 
         // 無料ユーザーの週間ワークアウト回数をインクリメント
         PurchaseManager.shared.incrementWorkoutCount()
+
+        // 計測: ワークアウト記録完了（定着指標）
+        Analytics.capture(Analytics.Event.workoutRecorded, ["total_sets": totalSets])
     }
 
     /// セッションを破棄（記録と筋肉刺激を削除）
