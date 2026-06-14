@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(PostHog)
+import PostHog
+#endif
 
 // MARK: - アプリ定数
 
@@ -11,4 +14,67 @@ enum AppConstants {
 
     /// シェア用ハッシュタグ
     static let shareHashtag = "#MuscleMap"
+}
+
+// MARK: - 計測（PostHog ラッパー）
+
+/// 計測ラッパー — PostHog を薄く包む。
+///
+/// 設計（docs: vault Projects/MuscleMap/analytics_funnel_plan.md）:
+/// - オンボ離脱ファネル / 課金ファネル / 定着 を捕捉
+/// - 個人特定情報は送らない（匿名 distinct_id のみ）
+///
+/// SDK 非依存設計:
+/// - `#if canImport(PostHog)` でガードしているので、PostHog SDK 未追加でもビルドが通る
+/// - SDK を Xcode で追加した瞬間に実送信が有効化される（コード変更不要）
+///
+/// 設置場所メモ: 本来 Analytics.swift として独立させたいが、MuscleMap は手作り pbxproj で
+/// 新規ファイルのターゲット登録が要る。登録済みの本ファイルに同居させて確実にビルドを通す。
+/// PostHog SDK を Xcode で追加するタイミングで Analytics.swift へ切り出すのは任意。
+enum Analytics {
+
+    // PostHog（US Cloud）。phc_ キーは write-only の公開キーでクライアント埋め込み前提（RevenueCat の appl_ と同じ扱い）。
+    private static let apiKey = "phc_vmVeCz6QLuvKD4o5VKSAJsyvny5tYMu7XHzaBeK9YS3e"
+    private static let host = "https://us.i.posthog.com"
+
+    /// アプリ起動時に1回。MuscleMapApp から呼ぶ。
+    static func configure() {
+        #if canImport(PostHog)
+        let config = PostHogConfig(apiKey: apiKey, host: host)
+        config.captureScreenViews = false
+        config.captureApplicationLifecycleEvents = true
+        PostHogSDK.shared.setup(config)
+        #endif
+    }
+
+    /// イベント送信。props は任意。
+    /// 動作確認のため DEBUG でも実送信し、environment プロパティで debug/production を区別する。
+    static func capture(_ event: String, _ props: [String: Any] = [:]) {
+        #if DEBUG
+        print("[Analytics] \(event)\(props.isEmpty ? "" : " \(props)")")
+        let env = "debug"
+        #else
+        let env = "production"
+        #endif
+        #if canImport(PostHog)
+        var merged = props
+        merged["environment"] = env
+        PostHogSDK.shared.capture(event, properties: merged)
+        #endif
+    }
+
+    // MARK: - イベント定義（タイプミス防止のためここに集約）
+
+    enum Event {
+        // オンボファネル
+        static let onboardingStarted = "onboarding_started"
+        static let onboardingStepCompleted = "onboarding_step_completed"
+        static let onboardingCompleted = "onboarding_completed"
+        // 課金ファネル
+        static let paywallShown = "paywall_shown"
+        static let paywallPurchased = "paywall_purchased"
+        static let paywallDismissed = "paywall_dismissed"
+        // 定着
+        static let workoutRecorded = "workout_recorded"
+    }
 }
