@@ -14,6 +14,9 @@ struct MuscleMapApp: App {
         // PurchaseManager初期化（現時点はno-op）
         PurchaseManager.shared.configure()
 
+        // 計測（PostHog）初期化。CVR ファネル可視化用。
+        Analytics.configure()
+
         // 初回起動時の外観設定
         MuscleMapApp.configureAppearance()
     }

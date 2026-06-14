@@ -12,6 +12,10 @@ struct PaywallView: View {
     private var localization: LocalizationManager { LocalizationManager.shared }
     private var purchaseManager: PurchaseManager { PurchaseManager.shared }
 
+    /// 計測の source。ハードペイウォール＝オンボ完了、それ以外＝アプリ内（Strength Map / 週制限）。
+    /// 正確な内訳が要れば呼び出し側から source を渡す形に拡張する。
+    private var paywallSource: String { isHardPaywall ? "onboarding" : "in_app" }
+
     // MARK: - ルーティンデータ
 
     private var routine: UserRoutine {
@@ -145,6 +149,7 @@ struct PaywallView: View {
         }
         .interactiveDismissDisabled(isHardPaywall)
         .onAppear {
+            Analytics.capture(Analytics.Event.paywallShown, ["source": paywallSource])
             // 動的価格を取得
             Task { await purchaseManager.fetchOfferings() }
 
@@ -493,6 +498,7 @@ struct PaywallView: View {
             do {
                 let purchased = try await PurchaseManager.shared.purchase(productId: productId)
                 if purchased {
+                    Analytics.capture(Analytics.Event.paywallPurchased, ["plan": productId, "source": paywallSource])
                     dismiss()
                 }
             } catch {
