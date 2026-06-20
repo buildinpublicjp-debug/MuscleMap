@@ -215,8 +215,8 @@ struct WorkoutCompletionView: View {
             loadComparisonPhotos()
             loadLatestProgressPhoto()
             loadHistoricalE1RM()
-            // レビュー要求（2回目の完了で発火）
-            // ReviewManager.recordWorkoutCompletion() // TODO: ReviewManager未実装
+            // レビュー要求（2回目の完了で発火）。ReviewManager 側で多重表示・90日インターバルを制御。
+            ReviewManager.recordWorkoutCompletion()
             Task {
                 checkFullBodyConquest()
                 loadPRUpdates()
