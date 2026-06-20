@@ -23,7 +23,8 @@ enum ReviewManager {
     /// 筋肉マップ何タップでレビューを求めるか
     static let muscleTapThreshold = 5
     /// 最低インターバル（日数）— 同じトリガーで連続表示しない
-    private static let minimumDaysBetweenRequests = 90
+    /// ※実際のダイアログ表示は Apple 側が年3回までに制限するため、これは「要求を送る最短間隔」
+    private static let minimumDaysBetweenRequests = 4
 
     // MARK: - State
 
