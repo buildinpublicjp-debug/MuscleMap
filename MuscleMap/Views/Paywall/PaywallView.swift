@@ -418,6 +418,48 @@ struct PaywallView: View {
             .buttonStyle(.plain)
             .disabled(purchaseManager.isLoading)
 
+            // 買い切りボタン（非消費型 — offering に lifetime がある時だけ表示。
+            // RevenueCat 未設定時は nil になり非表示なので既存ユーザーに影響しない）
+            if purchaseManager.lifetimePriceString != nil {
+                Button {
+                    HapticManager.lightTap()
+                    purchase(productId: "lifetime")
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "infinity")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(Color.mmPRGold)
+
+                        Text(purchaseManager.lifetimeButtonText)
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(Color.mmTextPrimary)
+
+                        Spacer()
+
+                        Text(purchaseManager.lifetimeBadgeText)
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(Color.mmPRGold)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Color.mmPRGold.opacity(0.15))
+                            .clipShape(Capsule())
+                    }
+                    .padding(.horizontal, 16)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 48)
+                    .background(Color.mmBgCard)
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14)
+                            .stroke(Color.mmPRGold.opacity(0.4), lineWidth: 1)
+                    )
+                    .shadow(color: Color.black.opacity(0.2), radius: 4, y: 2)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(purchaseManager.isLoading)
+            }
+
             Text(L10n.pwCancelAnytime)
                 .font(.system(size: 10))
                 .foregroundStyle(Color.mmTextSecondary)

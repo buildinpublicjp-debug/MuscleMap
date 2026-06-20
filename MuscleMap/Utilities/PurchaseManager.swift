@@ -39,6 +39,9 @@ final class PurchaseManager {
     var yearlyPerMonthString: String?
     /// 年額の割引率（例: "31%"）
     var yearlyDiscountPercent: String?
+    /// 買い切り（非消費型）のローカライズ済み価格文字列（例: "$39.99", "¥4,980"）。
+    /// offering に lifetime パッケージが無い場合は nil（→ Paywall でボタン非表示）。
+    var lifetimePriceString: String?
 
     /// 月額のCTAボタンテキスト（ローカライズ済み）
     var monthlyButtonText: String {
@@ -88,8 +91,61 @@ final class PurchaseManager {
         return L10n.pwYearlyPrice
     }
 
+    /// 買い切りプランのCTAテキスト（ローカライズ済み・動的価格）
+    var lifetimeButtonText: String {
+        let lang = LocalizationManager.shared.currentLanguage
+        if let price = lifetimePriceString {
+            switch lang {
+            case .japanese:
+                return "買い切り \(price)（一度だけ）"
+            case .chineseSimplified:
+                return "买断 \(price)（一次性）"
+            case .korean:
+                return "평생 이용 \(price)"
+            case .spanish:
+                return "Pago único \(price)"
+            case .french:
+                return "Achat unique \(price)"
+            case .german:
+                return "Einmalkauf \(price)"
+            default:
+                return "Lifetime \(price)"
+            }
+        }
+        switch lang {
+        case .japanese:        return "買い切りプラン"
+        case .chineseSimplified: return "买断方案"
+        case .korean:          return "평생 이용"
+        case .spanish:         return "Pago único"
+        case .french:          return "Achat unique"
+        case .german:          return "Einmalkauf"
+        default:               return "Lifetime"
+        }
+    }
+
+    /// 買い切りバッジ文言（「一度だけ」「最もお得」相当）
+    var lifetimeBadgeText: String {
+        switch LocalizationManager.shared.currentLanguage {
+        case .japanese:          return "更新なし"
+        case .chineseSimplified: return "无续费"
+        case .korean:            return "갱신 없음"
+        case .spanish:           return "Sin renovación"
+        case .french:            return "Sans abonnement"
+        case .german:            return "Keine Verlängerung"
+        default:                 return "No renewals"
+        }
+    }
+
     /// Offeringsを取得して価格情報をキャッシュ
     func fetchOfferings() async {
+        #if DEBUG
+        // スクショ撮影モード（-screenshotMode 起動時）はストア価格に依存せず仮価格を表示。
+        // Release ビルドには含まれない。買い切りボタンの審査用スクショ生成に使う。
+        if CommandLine.arguments.contains("-screenshotMode") {
+            applyScreenshotPrices()
+            return
+        }
+        #endif
         do {
             let offerings = try await Purchases.shared.offerings()
             guard let offering = offerings.current else { return }
@@ -108,6 +164,10 @@ final class PurchaseManager {
                     || $0.storeProduct.productIdentifier.lowercased().contains("annual")
                     || $0.packageType == .annual
                 })
+
+            // 買い切り（非消費型）パッケージ
+            let lifetimePkg = Self.lifetimePackage(in: offering)
+            lifetimePriceString = lifetimePkg?.storeProduct.localizedPriceString
 
             if let monthly = monthlyPkg {
                 monthlyPriceString = monthly.storeProduct.localizedPriceString
@@ -142,6 +202,28 @@ final class PurchaseManager {
             #endif
         }
     }
+
+    /// offering から買い切り（非消費型 / lifetime）パッケージを解決するヘルパー。
+    /// RevenueCat の lifetime 標準枠 → なければ productId / packageType でフォールバック検索。
+    private static func lifetimePackage(in offering: Offering) -> Package? {
+        offering.lifetime
+            ?? offering.availablePackages.first(where: {
+                $0.packageType == .lifetime
+                || $0.storeProduct.productIdentifier.lowercased().contains("lifetime")
+                || $0.storeProduct.productIdentifier.lowercased().contains("buyout")
+            })
+    }
+
+    #if DEBUG
+    /// スクショ/プレビュー用の仮価格。-screenshotMode 起動時のみ適用。Release ビルドには含まれない。
+    func applyScreenshotPrices() {
+        monthlyPriceString = "¥1,000"
+        yearlyPriceString = "¥4,000"
+        yearlyPerMonthString = "¥333"
+        yearlyDiscountPercent = "67%OFF"
+        lifetimePriceString = "¥4,980"
+    }
+    #endif
 
     func configure() {
         Purchases.configure(withAPIKey: "appl_IzrrBdSVXMDZUylPnwcaJxvdlxb")
@@ -203,6 +285,8 @@ final class PurchaseManager {
                     || $0.storeProduct.productIdentifier.lowercased().contains("annual")
                     || $0.packageType == .annual
                 })
+        } else if productId == "lifetime" {
+            package = Self.lifetimePackage(in: offering)
         } else {
             package = offering.monthly
                 ?? offering.availablePackages.first(where: {

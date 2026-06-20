@@ -30,7 +30,8 @@ xcodebuild archive \
   -scheme "$SCHEME" \
   -archivePath "$ARCHIVE_PATH" \
   -destination 'generic/platform=iOS' \
-  -allowProvisioningUpdates
+  -allowProvisioningUpdates \
+  DEVELOPMENT_TEAM="${DEVELOPMENT_TEAM:-CSQ9X74Y5Z}"
 
 echo "==> 2/3 export (.ipa)"
 rm -rf "$EXPORT_PATH"
