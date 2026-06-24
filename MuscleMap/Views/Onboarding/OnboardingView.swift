@@ -32,6 +32,7 @@ struct OnboardingView: View {
                 .transition(.opacity)
             }
         }
+        .onAppear { Analytics.capture(Analytics.Event.onboardingStarted) }
     }
 }
 

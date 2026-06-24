@@ -134,6 +134,9 @@ struct RootView: View {
         let key = "hasSeededScreenshotData_v3"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
 
+        // DEBUGではonboarding_started/completedをここで発火（seedがオンボを代替するため）
+        Analytics.capture(Analytics.Event.onboardingStarted)
+
         let now = Date()
         let cal = Calendar.current
 
@@ -404,6 +407,7 @@ struct RootView: View {
         UserDefaults.standard.set(true, forKey: key)
 
         // オンボーディング完了・初回ワークアウト完了フラグ
+        Analytics.capture(Analytics.Event.onboardingCompleted)
         AppState.shared.hasCompletedOnboarding = true
         AppState.shared.hasCompletedFirstWorkout = true
         AppState.shared.hasSeenDemoAnimation = true
