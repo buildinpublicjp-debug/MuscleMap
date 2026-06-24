@@ -8,6 +8,8 @@ struct PaywallView: View {
     @State private var errorMessage: String?
     @State private var showingError = false
     @State private var showFreeOption = false
+    /// 購入・復元で離脱した場合は dismissed を発火しないためのフラグ
+    @State private var didConvert = false
 
     private var localization: LocalizationManager { LocalizationManager.shared }
     private var purchaseManager: PurchaseManager { PurchaseManager.shared }
@@ -159,6 +161,12 @@ struct PaywallView: View {
                         showFreeOption = true
                     }
                 }
+            }
+        }
+        .onDisappear {
+            // 購入も復元もせず閉じた = 離脱。ファネルの脱落点として記録。
+            if !didConvert {
+                Analytics.capture(Analytics.Event.paywallDismissed, ["source": paywallSource])
             }
         }
     }
@@ -479,6 +487,7 @@ struct PaywallView: View {
                         do {
                             let restored = try await PurchaseManager.shared.restore()
                             if restored {
+                                didConvert = true
                                 dismiss()
                             } else {
                                 errorMessage = L10n.pwNoRestorableFound
@@ -541,6 +550,7 @@ struct PaywallView: View {
                 let purchased = try await PurchaseManager.shared.purchase(productId: productId)
                 if purchased {
                     Analytics.capture(Analytics.Event.paywallPurchased, ["plan": productId, "source": paywallSource])
+                    didConvert = true
                     dismiss()
                 }
             } catch {
