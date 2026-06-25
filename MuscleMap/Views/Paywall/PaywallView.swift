@@ -545,6 +545,7 @@ struct PaywallView: View {
     // MARK: - ヘルパー
 
     private func purchase(productId: String) {
+        Analytics.capture(Analytics.Event.paywallPurchaseTapped, ["plan": productId, "source": paywallSource])
         Task {
             do {
                 let purchased = try await PurchaseManager.shared.purchase(productId: productId)
@@ -552,8 +553,12 @@ struct PaywallView: View {
                     Analytics.capture(Analytics.Event.paywallPurchased, ["plan": productId, "source": paywallSource])
                     didConvert = true
                     dismiss()
+                } else {
+                    // userCancelled: SKシートを開いたが買わずに閉じた
+                    Analytics.capture(Analytics.Event.paywallPurchaseCancelled, ["plan": productId, "source": paywallSource])
                 }
             } catch {
+                Analytics.capture(Analytics.Event.paywallPurchaseFailed, ["plan": productId, "source": paywallSource, "reason": error.localizedDescription])
                 errorMessage = error.localizedDescription
                 showingError = true
                 HapticManager.error()

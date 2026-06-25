@@ -72,7 +72,10 @@ enum Analytics {
         static let onboardingCompleted = "onboarding_completed"
         // 課金ファネル
         static let paywallShown = "paywall_shown"
-        static let paywallPurchased = "paywall_purchased"
+        static let paywallPurchaseTapped = "paywall_purchase_tapped"   // 購入ボタンを押した（意図）
+        static let paywallPurchased = "paywall_purchased"              // 課金完了
+        static let paywallPurchaseCancelled = "paywall_purchase_cancelled" // SKシートでキャンセル
+        static let paywallPurchaseFailed = "paywall_purchase_failed"   // 購入エラー
         static let paywallDismissed = "paywall_dismissed"
         // 定着
         static let workoutRecorded = "workout_recorded"
