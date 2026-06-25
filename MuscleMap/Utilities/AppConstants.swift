@@ -47,6 +47,14 @@ enum Analytics {
         #endif
     }
 
+    /// 機能利用を記録する糖衣。`feature_used` イベントに feature 名を載せる。
+    /// PostHog で feature ごとの利用数/利用ユーザー数を横棒で出せる（使われてる/死んでる機能の可視化）。
+    static func feature(_ name: String, _ props: [String: Any] = [:]) {
+        var merged = props
+        merged["feature"] = name
+        capture(Event.featureUsed, merged)
+    }
+
     /// イベント送信。props は任意。
     /// 動作確認のため DEBUG でも実送信し、environment プロパティで debug/production を区別する。
     static func capture(_ event: String, _ props: [String: Any] = [:]) {
@@ -79,5 +87,22 @@ enum Analytics {
         static let paywallDismissed = "paywall_dismissed"
         // 定着
         static let workoutRecorded = "workout_recorded"
+        // 機能利用（使われてる/使われてない機能の可視化）
+        static let featureUsed = "feature_used"
+    }
+
+    /// feature 名の集約（タイプミス防止）。ここに無い名前は使わない。
+    /// 実在する機能のみ。新機能を足したらここに1行追加して入口に Analytics.feature(...) を仕込む。
+    enum Feature {
+        static let workoutShare = "workout_share"          // ワークアウトシェアカード書き出し
+        static let menuPreview = "menu_preview"            // メニュープレビューシート
+        static let menuStarted = "menu_started"            // おすすめメニューからワークアウト開始
+        static let routineEdit = "routine_edit"            // ルーティン編集画面
+        static let recoveryDetail = "recovery_detail"      // フルスクリーン回復マップ
+        static let historyMap = "history_map"              // 履歴(マップ表示)
+        static let historyCalendar = "history_calendar"    // 履歴(カレンダー表示)
+        static let exerciseDetail = "exercise_detail"      // 種目詳細
+        static let muscleDetail = "muscle_detail"          // 部位詳細(2D)
+        static let exerciseLibrary = "exercise_library"    // 種目辞典タブ
     }
 }

@@ -94,6 +94,7 @@ struct ExerciseDetailView: View {
                     .padding()
                 }
             }
+            .onAppear { Analytics.feature(Analytics.Feature.exerciseDetail) }
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {

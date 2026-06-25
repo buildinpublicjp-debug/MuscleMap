@@ -26,6 +26,7 @@ struct RecoveryDetailView: View {
                 }
             }
             .navigationTitle(L10n.recoveryMap)
+            .onAppear { Analytics.feature(Analytics.Feature.recoveryDetail) }
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {

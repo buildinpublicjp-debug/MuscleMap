@@ -61,6 +61,12 @@ struct HistoryView: View {
                         .padding(.horizontal)
                         .padding(.top, 8)
                         .padding(.bottom, 16)
+                        .onAppear {
+                            Analytics.feature(viewMode == .map ? Analytics.Feature.historyMap : Analytics.Feature.historyCalendar)
+                        }
+                        .onChange(of: viewMode) { _, mode in
+                            Analytics.feature(mode == .map ? Analytics.Feature.historyMap : Analytics.Feature.historyCalendar)
+                        }
 
                         // コンテンツ切り替え
                         switch viewMode {

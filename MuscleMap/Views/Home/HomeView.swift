@@ -40,6 +40,7 @@ struct HomeView: View {
                                 recommendedWorkout: recommendedWorkout,
                                 onShowPaywall: { showingPaywall = true },
                                 onStartWithMenu: { exercises in
+                                    Analytics.feature(Analytics.Feature.menuStarted, ["exercise_count": exercises.count])
                                     AppState.shared.pendingRecommendedExercises = exercises
                                     AppState.shared.pendingRecommendationTrigger = UUID()
                                     AppState.shared.selectedTab = 1

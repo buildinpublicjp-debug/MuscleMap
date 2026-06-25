@@ -7,5 +7,6 @@ struct ExerciseDictionaryView: View {
         NavigationStack {
             ExerciseLibraryView()
         }
+        .onAppear { Analytics.feature(Analytics.Feature.exerciseLibrary) }
     }
 }

@@ -61,6 +61,7 @@ struct RoutineEditView: View {
             }
         }
         .navigationTitle(L10n.myRoutine)
+        .onAppear { Analytics.feature(Analytics.Feature.routineEdit) }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {

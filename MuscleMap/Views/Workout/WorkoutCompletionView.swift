@@ -376,6 +376,7 @@ struct WorkoutCompletionView: View {
     private var shareButton: some View {
         Button {
             HapticManager.lightTap()
+            Analytics.feature(Analytics.Feature.workoutShare)
             prepareShareImage()
             showingShareOptions = true
         } label: {

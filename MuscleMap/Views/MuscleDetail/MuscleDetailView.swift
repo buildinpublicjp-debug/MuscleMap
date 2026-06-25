@@ -56,6 +56,7 @@ struct MuscleDetailView: View {
                 }
             }
             .navigationTitle(muscle.localizedName)
+            .onAppear { Analytics.feature(Analytics.Feature.muscleDetail, ["muscle": muscle.rawValue]) }
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {

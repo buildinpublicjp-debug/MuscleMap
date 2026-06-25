@@ -88,6 +88,7 @@ struct MenuPreviewSheet: View {
             startButton
         }
         .background(Color.mmBgSecondary)
+        .onAppear { Analytics.feature(Analytics.Feature.menuPreview) }
     }
 
     // MARK: - ヘッダー
