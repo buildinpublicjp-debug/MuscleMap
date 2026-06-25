@@ -1,8 +1,9 @@
 # MuscleMap - Claude Code Rules
 
-> **v9.0 | 2026-04-04**
-> 筋肉の回復状態と筋力レベルを可視化し、最適なトレーニングを導くiOSアプリ
-> **ステータス:** App Store提出準備完了（v1.0）
+> **v9.1 | 2026-06-25**
+> 筋肉の回復状態を可視化し、最適なトレーニングを導くiOSアプリ
+> **ステータス:** App Store公開中（v1.0.x）
+> v9.1: 機能一覧を実態に同期（Strength Map/分析メニュー削除を反映、全身制覇・進捗写真・PostHog計測を追記）
 
 ---
 
@@ -20,8 +21,8 @@
 5. 92種目のEMGベース刺激度マッピング
 6. 2D部位詳細表示（筋肉マップハイライト、同グループ薄表示）
 7. Apple Watch companion app（watchOS 10.0+、WatchConnectivity同期）
-8. **[Pro] Strength Map** — PRデータから筋肉の発達レベルを太さで可視化
-9. **Strength Mapシェアカード** — 9:16（1080×1920px @3x）のPNG書き出し。グレードS〜D、Top3ランキング付き
+8. **全身制覇シェアカード（FullBodyConquest）** — 全21筋肉を一定期間内に刺激し切ると「全身制覇」達成。ワークアウト完了時にフルスクリーン祝福 + シェアカード書き出し
+9. **進捗写真ギャラリー（ProgressPhoto）** — 設定から体型の進捗写真を撮影・保存・並べて比較（CameraPickerView + ProgressPhotoGalleryView、SwiftData ProgressPhotoモデル）
 10. **Workoutシェアカード** — 360×360pt @3x（1080×1080px正方形）。ダークグラデ背景 + グロー付き筋肉マップ + ボリューム大表示 + PR表示 + ウォーターマーク
 11. **次回おすすめ日** — ワークアウト完了時に回復予測から次の推奨トレーニング日を表示
 12. **初回コーチマーク** — 初回起動時にホーム画面で操作ガイドを表示（1回限り）
@@ -88,12 +89,12 @@
 
 | 機能 | 実装状態 | ゲートポイント |
 |:---|:---|:---|
-| Strength Map（筋力可視化マップ） | 実装済み | HomeView の Strength Mapボタン |
-| 今日のメニュー提案（パーソナライズ） | 実装済み | HomeView TodayRecommendationInline |
+| 今日のメニュー提案（パーソナライズ） | 実装済み | HomeView TodayActionCard |
 | メニュープレビューシート | 実装済み | HomeView → MenuPreviewSheet |
 | ルーティン使用（Day分割メニュー） | 実装済み | RoutineManager + RoutineEditView |
 | 無制限ワークアウト記録 | 実装済み | PurchaseManager.canRecordWorkout（無料: 週2回） |
-| 分析メニュー（WeeklySummary等） | 将来対応 | AnalyticsMenuView入口 |
+
+> 注: 旧「Strength Map」「分析メニュー(WeeklySummary/MuscleBalance/Heatmap/Journey)」は削除済み。StrengthScoreCalculator.swift はユーティリティのみ残存。
 
 ---
 
@@ -110,7 +111,8 @@
   1. **TodayActionCard** — 「今日: 部位名」+ Day切替 + 種目GIF(140x120) + info + CTA
   2. **RecoveryStatusSection** — HStack（マップ前後 + ステータスミニチップ右寄せ）
   3. **WeeklyVolumeChart** — 週間ボリュームバーチャート
-  4. **QuickAccessRow** — Strength Map / 履歴 等のショートカット
+  4. **HomeStatsRow** — セッション数 / ボリューム / PR数の3スタットカード
+  5. **HistoryShortcutButton** — 履歴へのショートカット
 - **絶対条件**:
   - 人体図は頭から足先まで完全に表示。切れてはいけない
   - TodayActionCardが最も目立つ。CTAが画面上部にある
@@ -120,21 +122,16 @@
   - 筋肉マップだけの画面（情報不足）
   - TodayActionCardがスクロールしないと見えない（優先度違反）
 
-### Strength Map画面（Pro）
-- **ユーザーの期待**: 「自分の筋力レベルが一目でわかる。自慢したい」
-- **焦点**: 各筋肉の太さ = 筋力の強さ。PRが高いほど太く表示される
-- **絶対条件**:
-  - 未記録の筋肉は細く薄く表示（「まだ未開拓」として表現、ネガティブではない）
-  - シェアカードとして書き出せること（Xへの投稿で「0.2秒でこいつやばい」とわかる）
-  - PRが更新されるとリアルタイムで太さが変わること
+### 全身制覇シェアカード（FullBodyConquest）
+- **ファイル**: `Views/Workout/FullBodyConquestView.swift`（`FullBodyConquestShareCard`）
+- **トリガー**: ワークアウト完了時、全21筋肉が一定期間内に刺激済みになると `checkFullBodyConquest()` がフルスクリーン(`fullScreenCover`)で祝福を表示
+- **初回判定**: `AppState.hasAchievedFullBodyConquest`（初回達成は特別演出）
+- **絶対条件**: 達成は祝福の体験。シェアカードとして書き出せること
 
-### Strength Mapシェアカード
-- **ファイル**: `Views/Home/StrengthShareCard.swift`
-- **仕様**: 360×640pt → @3xで1080×1920px PNG（ImageRenderer）
-- **構成**: ヘッダー(56pt) → 人体図(340pt) → ランキング(140pt) → フッター(64pt)
-- **グレード体系**: S(0.85+) / A+(0.70+) / A(0.55+) / B+(0.40+) / B(0.30+) / C(0.20+) / D
-- **ランキング**: 全21筋肉のスコア上位3をメダル付きで表示
-- **トリガー**: ワークアウト完了画面でPR更新時にシェアボタン表示
+### 進捗写真ギャラリー（ProgressPhoto）
+- **ファイル**: `Views/Progress/ProgressPhotoGalleryView.swift` + `CameraPickerView.swift`、モデル `Models/ProgressPhoto.swift`（SwiftData）
+- **入口**: 設定画面（SettingsView）から
+- **焦点**: 体型の変化を写真で記録・並べて比較。テキストでなく写真で達成感を出す
 
 ### Workoutシェアカード
 - **ファイル**: `Views/Workout/WorkoutCompletionComponents.swift`（`WorkoutShareCard`）
@@ -154,7 +151,7 @@
 
 ### ワークアウト完了 — 追加セクション
 - **次回おすすめ日（NextRecommendedDaySection）**: RecoveryCalculator.adjustedRecoveryHoursで全刺激部位の回復時間を計算し、最も遅い回復日を推奨日として表示
-- **Strength Mapシェア導線（StrengthMapShareSection）**: PR更新時のみ表示。「PR更新！Strength Mapをシェア」ボタンで直接シェアカード書き出し
+- **全身制覇導線**: 全21筋肉刺激達成時に FullBodyConquestView をフルスクリーン表示（祝福 + シェア）
 
 ### ホーム — コーチマーク（HomeCoachMarkView）
 - **ファイル**: `Views/Home/HomeHelpers.swift`
@@ -477,7 +474,7 @@ static func recoveryProgress(stimulationDate: Date, muscle: Muscle, totalSets: I
 ### PR計算（PRManager.swift）
 
 ```swift
-// 推定1RM（Epley式）— Strength Mapの計算に使用
+// 推定1RM（Epley式）— E1RMTrendChart（種目詳細の1RM推移）等に使用
 func estimated1RM(weight: Double, reps: Int) -> Double {
     guard reps > 1 else { return weight }
     return weight * (1 + Double(reps) / 30.0)
@@ -494,13 +491,15 @@ func getSessionPRUpdates(session: WorkoutSession, context: ModelContext) -> [PRU
 
 ### Strength Score計算（StrengthScoreCalculator.swift）
 
+> **⚠️ 現在未使用（孤児コード）。** 旧 Strength Map 機能の削除に伴い呼び出し元が無い。
+> 復活させる場合のロジック参照用に残置。新機能で筋力スコアが要るなら流用可。
+
 ```swift
 // 各筋肉のスコア算出フロー:
 // 1. 全WorkoutSetから種目ごとの最大推定1RM（Epley式）を取得
 // 2. strengthRatio = 推定1RM / userBodyweightKg
 // 3. 種目カテゴリ別の閾値テーブルで 0.0〜1.0 にスコア化
 // 4. 筋肉に複数種目が関連する場合は最高スコアを採用
-// 5. スコア→strokeWidth/opacity/colorに変換
 
 // カテゴリA（コンパウンド大筋群）: chest_upper/lower, lats, traps_middle_lower, quadriceps, hamstrings, glutes, erector_spinae
 // カテゴリB（コンパウンド中筋群）: deltoid_*, traps_upper, biceps, triceps
@@ -555,9 +554,8 @@ Modal / Push
 ├── ワークアウト実行中           ← P0（実装済み）
 ├── 種目詳細                    ← P1（実装済み）
 ├── 部位詳細（2D）              ← P1（実装済み）
-├── 分析メニュー（4画面）        ← P1（実装済み、将来Pro化予定）
-├── Strength Map（Pro）         ← 実装済み
-├── Strength Mapシェアカード     ← 実装済み（PR更新時にワークアウト完了から呼出）
+├── 全身制覇シェアカード         ← 実装済み（全21筋肉刺激達成時、完了画面からフルスクリーン）
+├── 進捗写真ギャラリー           ← 実装済み（設定から、Progress/）
 ├── Workoutシェアカード          ← 実装済み（PR前回比表示 + システムカラースキーム対応）
 ├── メニュープレビューシート     ← 実装済み（GIF+筋肉マップ+重量付き確認）
 ├── Paywall                     ← 実装済み（isHardPaywall対応）
@@ -593,7 +591,8 @@ MuscleMap/
 │   ├── ExerciseDefinition.swift
 │   ├── FriendActivity.swift       # フレンドアクティビティ（非SwiftData）
 │   ├── UserProfile.swift
-│   └── UserRoutine.swift          # ルーティンデータ構造（RoutineDay, RoutineExercise）
+│   ├── UserRoutine.swift          # ルーティンデータ構造（RoutineDay, RoutineExercise）
+│   └── ProgressPhoto.swift        # 進捗写真（SwiftData @Model）
 ├── Repositories/
 │   ├── ExerciseStore.swift        # exercises.json の読み込み + 種目検索
 │   ├── WorkoutRepository.swift
@@ -604,10 +603,6 @@ MuscleMap/
 │   ├── HistoryViewModel.swift
 │   ├── ExerciseListViewModel.swift
 │   ├── MuscleDetailViewModel.swift
-│   ├── WeeklySummaryViewModel.swift
-│   ├── MuscleBalanceDiagnosisViewModel.swift
-│   ├── MuscleHeatmapViewModel.swift
-│   ├── MuscleJourneyViewModel.swift
 │   └── StreakViewModel.swift
 ├── Views/
 │   ├── Components/                # 共通コンポーネント（4ファイル）
@@ -615,25 +610,20 @@ MuscleMap/
 │   │   ├── MicroBodyMapView.swift
 │   │   ├── ExerciseGifView.swift      # ExerciseGifSize: .gridCard=アニメーション(グリッド用), .card=静止画。アニメ必要なら.gridCard
 │   │   └── ShareCardTemplate.swift
-│   ├── Home/                      # ホーム画面（16ファイル）
+│   ├── Home/                      # ホーム画面（12ファイル）
 │   │   ├── HomeView.swift
 │   │   ├── HomeHelpers.swift          # HomeCoachMarkView + FreeWorkoutLimitBadge + goalLinkedCopy含む
 │   │   ├── HomeStreakComponents.swift
 │   │   ├── HomeNeglectedComponents.swift
+│   │   ├── HomeStatsRow.swift         # 3スタットカード(セッション/ボリューム/PR) + HistoryShortcutButton
+│   │   ├── RecoveryStatusSection.swift # マップ前後 + ステータスミニチップ
+│   │   ├── TodayActionCard.swift      # 今日のプラン + Day切替 + 種目GIF + CTA（最上部）
 │   │   ├── MuscleMapView.swift
 │   │   ├── MusclePathData.swift
-│   │   ├── StrengthMapView.swift      # [Pro] 筋力可視化マップ
-│   │   ├── StrengthShareCard.swift    # Strength Mapシェアカード（@3x PNG生成）
 │   │   ├── MenuPreviewSheet.swift     # メニュープレビュー（GIF+筋肉マップ+重量付き）
-│   │   ├── AnalyticsMenuView.swift
-│   │   ├── WeeklySummaryView.swift
-│   │   ├── MuscleBalanceDiagnosisView.swift
-│   │   ├── MuscleHeatmapView.swift
-│   │   ├── MuscleJourneyView.swift
-│   │   ├── ChallengeProgressBanner.swift
-│   │   ├── WeeklyVolumeChart.swift        # NEW: 週間ボリュームバーチャート
-│   │   └── RecoveryDetailView.swift       # NEW: フルスクリーン回復マップ
-│   ├── Workout/                   # ワークアウト記録（13ファイル）
+│   │   ├── WeeklyVolumeChart.swift        # 週間ボリュームバーチャート
+│   │   └── RecoveryDetailView.swift       # フルスクリーン回復マップ
+│   ├── Workout/                   # ワークアウト記録（15ファイル）
 │   │   ├── WorkoutStartView.swift
 │   │   ├── WorkoutIdleComponents.swift
 │   │   ├── ActiveWorkoutComponents.swift
@@ -643,14 +633,24 @@ MuscleMap/
 │   │   ├── RecordedSetsComponents.swift
 │   │   ├── ExercisePickerView.swift
 │   │   ├── ExercisePreviewSheet.swift
-│   │   ├── WorkoutCompletionView.swift        # 完了画面本体
+│   │   ├── MuscleMapExerciseSelector.swift    # 筋肉マップから種目を選ぶセレクタ
+│   │   ├── WorkoutCompletionView.swift        # 完了画面本体（全身制覇判定含む）
 │   │   ├── WorkoutCompletionComponents.swift  # WorkoutShareCard（PR前回比表示）, StatBox, ShareSheet
-│   │   ├── WorkoutCompletionSections.swift    # NextRecommendedDaySection, StrengthMapShareSection含む
+│   │   ├── WorkoutCompletionSections.swift    # NextRecommendedDaySection 含む
 │   │   ├── ShareMuscleMapView.swift           # シェアカード用静的筋肉マップ（mapHeight可変）
-│   │   └── FullBodyConquestView.swift
-│   ├── Exercise/                  # 種目辞典（3ファイル）
+│   │   └── FullBodyConquestView.swift         # 全身制覇 祝福 + シェアカード
+│   ├── Exercise/                  # 種目辞典（12ファイル）
+│   │   ├── ExerciseDictionaryView.swift   # 種目辞典タブ（NavigationStack ラッパー）
 │   │   ├── ExerciseLibraryView.swift
+│   │   ├── ExerciseLibraryComponents.swift
+│   │   ├── LibraryFilterRows.swift
+│   │   ├── LibraryRedesignComponents.swift
+│   │   ├── LibrarySharedComponents.swift
 │   │   ├── ExerciseDetailView.swift
+│   │   ├── ExerciseDetailComponents.swift
+│   │   ├── ExerciseHistorySection.swift
+│   │   ├── E1RMTrendChart.swift           # 推定1RM推移チャート
+│   │   ├── YouTubeFormButton.swift        # フォーム解説YouTube導線
 │   │   └── ExerciseMuscleMapView.swift
 │   ├── History/                   # 履歴（8ファイル）
 │   │   ├── HistoryView.swift
@@ -682,6 +682,9 @@ MuscleMap/
 │   ├── Social/                    # ソーシャルフィード（Phase 0）
 │   │   ├── ActivityFeedView.swift
 │   │   └── FriendActivityCard.swift
+│   ├── Progress/                  # 進捗写真（設定から）
+│   │   ├── ProgressPhotoGalleryView.swift  # 進捗写真ギャラリー
+│   │   └── CameraPickerView.swift          # カメラ起動（UIImagePickerController ラップ）
 │   ├── Settings/                  # 設定（3ファイル）
 │   │   ├── SettingsView.swift
 │   │   ├── RoutineEditView.swift      # ルーティン編集画面
@@ -692,7 +695,7 @@ MuscleMap/
 │   ├── RecoveryCalculator.swift
 │   ├── PRManager.swift            # 推定1RM（Epley式）+ PR前回比取得 + PRUpdate構造体
 │   ├── PurchaseManager.swift      # isPremium判定 + weeklyWorkoutCount + canRecordWorkout
-│   ├── StrengthScoreCalculator.swift  # PRデータ→筋肉スコア変換
+│   ├── StrengthScoreCalculator.swift  # PRデータ→筋肉スコア変換（※現在未使用・孤児コード）
 │   ├── MenuSuggestionService.swift
 │   ├── ColorCalculator.swift
 │   ├── ColorExtensions.swift
@@ -761,7 +764,7 @@ docs/
 - `PurchaseManager.shared.isPremium` で判定
 - isPremiumがfalseの場合は`PaywallView`を`.sheet`で表示（ソフト）または`.fullScreenCover`で表示（ハード）
 - `PaywallView(isHardPaywall: true)`: 閉じるボタン非表示 + `.interactiveDismissDisabled(true)`
-- Pro機能をゲートする場所: ゲートA: HomeViewのStrengthMapボタン、ゲートB: ContentViewのワークアウトタブ tag:1（週間制限）、ゲートC: RoutineCompletionPage（オンボーディング）
+- Pro機能をゲートする場所: ゲートA: ContentViewのワークアウトタブ tag:1（週間制限）、ゲートB: RoutineCompletionPage（オンボーディングのハードペイウォール）、ゲートC: 各画面のおすすめメニュー/履歴Proバナー（in_app ソフトペイウォール）
 
 ### 多言語対応
 - `LocalizationManager.shared.currentLanguage == .japanese` で日英切替
@@ -820,10 +823,14 @@ docs/
 
 | 項目 | 説明 | 優先度 |
 |:---|:---|:---|
+| 課金CVR改善 | PostHog課金ファネル(paywall_shown→tapped→purchased/cancelled/failed)で漏れ箇所を特定し改善 | P0 |
+| 機能利用分析 | feature_usedイベントで使われてない機能を特定→削除 or 改善 | P1 |
 | 初回ワークアウトガイド | 最初のワークアウト記録時のステップガイド追加 | P1 |
 | コーチマーク強化 | ホーム画面以外（履歴・種目辞典）にもコーチマーク追加 | P2 |
-| レビュー促進 | WorkoutSession 3回目以降で SKStoreReviewController 表示 | P1 |
 | ソーシャル機能 Phase 1 | モックからリアルデータへの移行（Hevy対抗） | P3 |
+
+> レビュー促進: 実装済み（ワークアウト完了時に SKStoreReviewController、最短間隔4日）。
+> 計測基盤: PostHog 導入済み（Analytics ラッパー @ AppConstants.swift）。オンボ/課金/機能利用ファネルを捕捉。
 
 ---
 
