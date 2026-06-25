@@ -197,7 +197,12 @@ struct HomeView: View {
                 }
             }
             .sheet(item: $selectedMuscle) { muscle in
-                MuscleDetailView(muscle: muscle)
+                // 三角筋は効かせ地図のグループ専用画面へ。他部位は従来の部位詳細へ
+                if [.deltoidAnterior, .deltoidLateral, .deltoidPosterior].contains(muscle) {
+                    ShoulderGroupView(initial: muscle)
+                } else {
+                    MuscleDetailView(muscle: muscle)
+                }
             }
             .sheet(item: $streakViewModel.achievedMilestone) { milestone in
                 MilestoneView(

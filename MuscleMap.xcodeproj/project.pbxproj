@@ -11,6 +11,7 @@
 		00D49623654116AB9FE4C319 /* FullBodyConquestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CA9BCBE472E0D49D5B3C1C /* FullBodyConquestView.swift */; };
 		01F3A9817FF74F11FC021D7D /* FrequencySelectionPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B6ECF4BB0C771763C5DAC9 /* FrequencySelectionPage.swift */; };
 		024F3C0E7D4784540FDC0A96 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 3862F42F7A39E887709274F3 /* RevenueCat */; };
+		CF0E11F2BC7D46808DEE9512 /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = D3BE5183FEC3458CBE1C4875 /* PostHog */; };
 		0295F7D904CD868EA1F249C2 /* ExerciseListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4AB74E97EA7F7334488DC7 /* ExerciseListViewModel.swift */; };
 		02B850847CB857584679C91C /* WatchWorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17E02508E9DFA5BA437E57C9 /* WatchWorkoutManager.swift */; };
 		09CD18A4958E47A41D2CC847 /* CameraPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B300CE2DDF2A3341312AA242 /* CameraPickerView.swift */; };
@@ -147,6 +148,7 @@
 		DB64902AE897C34A9EE76F7C /* StreakViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B2BE0B2B21DB8674ED88EE5 /* StreakViewModel.swift */; };
 		DBC8FBC72233FA8143835BF4 /* WatchExerciseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44EAEE589ADAB9963DECFFA6 /* WatchExerciseStore.swift */; };
 		DD9D6BFDA5F4F54FFC4335D7 /* RecoveryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B98C2C145C27F278D8C1DA1 /* RecoveryDetailView.swift */; };
+		B1C2D3E4F5A60022B3340022 /* ShoulderGroupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60011A2230011 /* ShoulderGroupView.swift */; };
 		DF796617F303D8007A723F6F /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7665A2A3A6E18C8037F80DD /* OnboardingView.swift */; };
 		E10A055E0FFA049A2DF90EC3 /* MusclePathData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31B33A3A61D3A9D162BDD741 /* MusclePathData.swift */; };
 		E7852DA6B42B8F29063D5287 /* WorkoutCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36BBC597C6AB7DF2637FFB6A /* WorkoutCompletionView.swift */; };
@@ -299,6 +301,7 @@
 		866A6D2DF55D637F1472E630 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		89A9EA1E9DFFB578BEBE8BBF /* RecoveryStatusSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryStatusSection.swift; sourceTree = "<group>"; };
 		8B98C2C145C27F278D8C1DA1 /* RecoveryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryDetailView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60011A2230011 /* ShoulderGroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoulderGroupView.swift; sourceTree = "<group>"; };
 		8F49E2D1636F7157790215EB /* ColorCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorCalculator.swift; sourceTree = "<group>"; };
 		9098D5CD12276919C4D8E50B /* WidgetSharedTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSharedTypes.swift; sourceTree = "<group>"; };
 		9187A392CBD9DEF1D3234FC1 /* MenuGeneratingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuGeneratingPage.swift; sourceTree = "<group>"; };
@@ -376,6 +379,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				024F3C0E7D4784540FDC0A96 /* RevenueCat in Frameworks */,
+				CF0E11F2BC7D46808DEE9512 /* PostHog in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -768,6 +772,7 @@
 				EBAB10D6B486880EC3819BFF /* MuscleMapView.swift */,
 				31B33A3A61D3A9D162BDD741 /* MusclePathData.swift */,
 				8B98C2C145C27F278D8C1DA1 /* RecoveryDetailView.swift */,
+				A1B2C3D4E5F60011A2230011 /* ShoulderGroupView.swift */,
 				89A9EA1E9DFFB578BEBE8BBF /* RecoveryStatusSection.swift */,
 				425E0F04AD8D6A3DCBAABB7F /* TodayActionCard.swift */,
 				3ADC102B97AFF3298B973F8B /* WeeklyVolumeChart.swift */,
@@ -907,6 +912,7 @@
 			name = MuscleMap;
 			packageProductDependencies = (
 				3862F42F7A39E887709274F3 /* RevenueCat */,
+				D3BE5183FEC3458CBE1C4875 /* PostHog */,
 			);
 			productName = MuscleMap;
 			productReference = 42E895571E0BA26A49A45A33 /* MuscleMap.app */;
@@ -1076,6 +1082,7 @@
 				C0356C77919DC27A4E1132FD /* RecordedSetsComponents.swift in Sources */,
 				CEB8E5A272EE81B64A0B086B /* RecoveryCalculator.swift in Sources */,
 				DD9D6BFDA5F4F54FFC4335D7 /* RecoveryDetailView.swift in Sources */,
+				B1C2D3E4F5A60022B3340022 /* ShoulderGroupView.swift in Sources */,
 				D2395AF38DE44DB68CE188AC /* RecoveryStatusSection.swift in Sources */,
 				3853D4810DF0D15F88228806 /* RelativeDateFormatter.swift in Sources */,
 				88BFFEE22B9F0A668BF7CA29 /* ReviewManager.swift in Sources */,
@@ -1530,6 +1537,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = F914E26445D7D75CB9550B62 /* XCRemoteSwiftPackageReference "purchases-ios" */;
 			productName = RevenueCat;
+		};
+		D3BE5183FEC3458CBE1C4875 /* PostHog */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F30583442FDE91EA0090432E /* XCRemoteSwiftPackageReference "posthog-ios" */;
+			productName = PostHog;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
