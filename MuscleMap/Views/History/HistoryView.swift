@@ -31,6 +31,7 @@ struct HistoryView: View {
     @State private var selectedMuscle: SelectedMuscle?
     @State private var viewMode: HistoryViewMode = .map
     @State private var showingPaywall = false
+    @State private var showingRewind = false
 
     /// シート表示用のラッパー（Identifiable対応）
     struct SelectedDate: Identifiable {
@@ -94,6 +95,22 @@ struct HistoryView: View {
             .navigationTitle(L10n.history)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbar {
+                // Muscle Rewind 入口（タイムラプス再生）
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showingRewind = true
+                        HapticManager.lightTap()
+                    } label: {
+                        Image(systemName: "clock.arrow.circlepath")
+                            .foregroundStyle(Color.mmAccentPrimary)
+                    }
+                    .accessibilityIdentifier("history_rewind_button")
+                }
+            }
+            .fullScreenCover(isPresented: $showingRewind) {
+                MuscleRewindView()
+            }
             .onAppear {
                 if viewModel == nil {
                     viewModel = HistoryViewModel(modelContext: modelContext)

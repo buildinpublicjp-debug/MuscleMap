@@ -1,0 +1,3 @@
+[mcp_servers.ios-simulator]
+command = "npx"
+args = ["ios-simulator-mcp"]

@@ -1,0 +1,24 @@
+# 実行: maestro test maestro/swipe_main_flow.yaml / 録画: maestro record --local (最大2分)
+# ※ appId と id はアプリに合わせて差し替え
+appId: com.example.swipetidy
+---
+- launchApp:
+    clearState: false
+- assertVisible:
+    id: "photo_card"
+- swipe:          # 右=キープ
+    start: 50%, 55%
+    end: 90%, 50%
+    duration: 200
+- assertVisible:
+    id: "photo_card"
+- swipe:          # 左=削除候補
+    start: 50%, 55%
+    end: 10%, 50%
+    duration: 200
+- swipe:          # しきい値未満→スナップバック確認
+    start: 50%, 55%
+    end: 58%, 55%
+    duration: 400
+- assertVisible:
+    id: "photo_card"

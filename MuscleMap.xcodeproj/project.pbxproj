@@ -27,6 +27,9 @@
 		1AA94FF61CC9E6126D159F9F /* CSVImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C301C32BCB89E6F1B5349A6 /* CSVImportView.swift */; };
 		1B78DB667BFDD3E8AAB15FA6 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E62C3348AF8D24E0BA19F31 /* PurchaseManager.swift */; };
 		210539EBA932CACE31A3BC98 /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BE171442748D8639DE3CD7C /* HistoryViewModel.swift */; };
+		BB1000000000000000000001 /* RewindViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000001 /* RewindViewModel.swift */; };
+		BB1000000000000000000002 /* MuscleRewindView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000002 /* MuscleRewindView.swift */; };
+		BB1000000000000000000003 /* RewindShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000003 /* RewindShareCard.swift */; };
 		211650C2DD71AFEEC0211B2B /* LocationSelectionPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9A86B916E998FE1985F74C /* LocationSelectionPage.swift */; };
 		21F40AA31656D6C5C4692A52 /* WatchHapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CD93A10C123C12F814A3878 /* WatchHapticManager.swift */; };
 		22D27F27F1A8718826A59974 /* DayWorkoutDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EA3B4ECB770C8953CB55232 /* DayWorkoutDetailView.swift */; };
@@ -90,6 +93,7 @@
 		79180DAFBDB31D4395BA4A48 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 866A6D2DF55D637F1472E630 /* NotificationManager.swift */; };
 		7ACF8EF96D46BB56EA7C1B85 /* ASCDemoDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A814AB79C599793D373BC9 /* ASCDemoDataSeeder.swift */; };
 		7C876F33BE8336032F265148 /* ExerciseDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = C775B710D458A8600002BACD /* ExerciseDefinition.swift */; };
+		0F1E2D3C4B5A69788796A5B4 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy */; };
 		7E1CE27E0D10E8DA49AE9751 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E23422ECC0DDBFE11BAD25A4 /* Localizable.xcstrings */; };
 		7F242B9D40CD2865B3B96CFD /* MuscleMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBAB10D6B486880EC3819BFF /* MuscleMapView.swift */; };
 		7F5C2AA0DE80755007D8051B /* MonthlyCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEED42233C7340488A69CE9E /* MonthlyCalendarView.swift */; };
@@ -251,6 +255,9 @@
 		392E99750FD8E655338F6312 /* ExerciseGifView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseGifView.swift; sourceTree = "<group>"; };
 		3ADC102B97AFF3298B973F8B /* WeeklyVolumeChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyVolumeChart.swift; sourceTree = "<group>"; };
 		3BE171442748D8639DE3CD7C /* HistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000001 /* RewindViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewindViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000002 /* MuscleRewindView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuscleRewindView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000003 /* RewindShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewindShareCard.swift; sourceTree = "<group>"; };
 		3CD93A10C123C12F814A3878 /* WatchHapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHapticManager.swift; sourceTree = "<group>"; };
 		3DB2663B817C98B7CE17A737 /* LibraryRedesignComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryRedesignComponents.swift; sourceTree = "<group>"; };
 		3DCDB1B0B9F16FF2EB0762C3 /* Muscle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Muscle.swift; sourceTree = "<group>"; };
@@ -353,6 +360,7 @@
 		D885F47DFEA8C01A9E4EFA0A /* MuscleMapWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuscleMapWidgetBundle.swift; sourceTree = "<group>"; };
 		DD8A90D412BC8DDAC7B7C7F3 /* HomeStatsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStatsRow.swift; sourceTree = "<group>"; };
 		E1588A1557E617268246887E /* ProgressPhotoGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressPhotoGalleryView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E23422ECC0DDBFE11BAD25A4 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		E26D800321E66EE9BBE7FE4A /* WatchExerciseListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchExerciseListView.swift; sourceTree = "<group>"; };
 		E3E872A642B4FF229CE6C99A /* MuscleMapWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MuscleMapWidgetExtension.entitlements; sourceTree = "<group>"; };
@@ -518,6 +526,7 @@
 				6B6EB19ED49B4292C0046F8C /* Assets.xcassets */,
 				01B9922AAB0A364E8C3A34DB /* Info.plist */,
 				E23422ECC0DDBFE11BAD25A4 /* Localizable.xcstrings */,
+				A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy */,
 				95E15F4939F5CC681A1FD0D2 /* MuscleMap.entitlements */,
 				FC6E470EB9D3BBF1018E22A5 /* App */,
 				ACCF5A84F3B1E3F101EF4C55 /* Connectivity */,
@@ -805,6 +814,7 @@
 			children = (
 				7B4AB74E97EA7F7334488DC7 /* ExerciseListViewModel.swift */,
 				3BE171442748D8639DE3CD7C /* HistoryViewModel.swift */,
+				AA1000000000000000000001 /* RewindViewModel.swift */,
 				0A22EE6380A0F51DCD1534DD /* HomeViewModel.swift */,
 				738EF1DB3A50EA9C3CB89D68 /* MuscleDetailViewModel.swift */,
 				5B2BE0B2B21DB8674ED88EE5 /* StreakViewModel.swift */,
@@ -824,6 +834,8 @@
 				15716239666A23DA22D539B5 /* HistoryView.swift */,
 				BEED42233C7340488A69CE9E /* MonthlyCalendarView.swift */,
 				C7384B6C62EB9F8614DCE32B /* MuscleHistoryDetailSheet.swift */,
+				AA1000000000000000000002 /* MuscleRewindView.swift */,
+				AA1000000000000000000003 /* RewindShareCard.swift */,
 			);
 			path = History;
 			sourceTree = "<group>";
@@ -977,6 +989,7 @@
 			files = (
 				CC474F18B50B9B48AC070A90 /* Assets.xcassets in Resources */,
 				7E1CE27E0D10E8DA49AE9751 /* Localizable.xcstrings in Resources */,
+				0F1E2D3C4B5A69788796A5B4 /* PrivacyInfo.xcprivacy in Resources */,
 				5E36AADEF8689212B83BF6FC /* exercises.json in Resources */,
 				492DA728E0FFDF1190D628F6 /* exercises_gif in Resources */,
 			);
@@ -1033,6 +1046,9 @@
 				00190871A91F2804FACFBC6B /* HistoryStatsComponents.swift in Sources */,
 				ED0627432704DF5E78FB158D /* HistoryView.swift in Sources */,
 				210539EBA932CACE31A3BC98 /* HistoryViewModel.swift in Sources */,
+				BB1000000000000000000001 /* RewindViewModel.swift in Sources */,
+				BB1000000000000000000002 /* MuscleRewindView.swift in Sources */,
+				BB1000000000000000000003 /* RewindShareCard.swift in Sources */,
 				5721C1173EDF84A99951A55C /* HomeHelpers.swift in Sources */,
 				F32CD475E738146C6B2C0E0F /* HomeNeglectedComponents.swift in Sources */,
 				C4A09F7B14A538A26FF31F70 /* HomeStatsRow.swift in Sources */,

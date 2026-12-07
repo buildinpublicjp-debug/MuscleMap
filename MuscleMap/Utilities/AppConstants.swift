@@ -104,5 +104,7 @@ enum Analytics {
         static let exerciseDetail = "exercise_detail"      // 種目詳細
         static let muscleDetail = "muscle_detail"          // 部位詳細(2D)
         static let exerciseLibrary = "exercise_library"    // 種目辞典タブ
+        static let rewind = "rewind"                       // Muscle Rewind 再生
+        static let rewindShare = "rewind_share"            // Rewind シェアカード書き出し
     }
 }

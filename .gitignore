@@ -39,3 +39,4 @@ screenshots/
 *.p12
 *.mobileprovision
 .claude/worktrees/
+ux-artifacts/

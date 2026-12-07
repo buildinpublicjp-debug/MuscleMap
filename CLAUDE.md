@@ -902,3 +902,22 @@ ShotFlow（iPhone撮影）
 - **クイック撮影がメイン運用** — テンプレート（ShotDefinition）は現在未使用。クイック撮影 → 即AirDrop が主フロー
 - **ファイル名任意化済み** — タイムスタンプベース自動命名。ShotFlowが `dayXXX_quick_NNN.mov` 形式で出力
 - **買い物モード実装中** — 仕入れ（ビジネス経費）と日常支出の分離。cost_jpy のカテゴリ分け対応予定
+
+## UI/UX自己検証ルール (ios-ux-eval-kit)
+### 大原則: Live Environment First
+UIに触れる変更は、コードレビューやスクショ1枚で終わらせず、必ずシミュレータで実物を操作して確認する。
+### UI変更後の必須ループ
+1. XcodeBuildMCPでビルド→シミュレータ起動
+2. `scripts/record_flow.sh <名前> 10 -- <axe操作>` で操作しながら録画
+3. `ux-artifacts/<名前>/frame_*.png` を全フレーム読み、ガタつき/レイアウトジャンプ/状態抜けを確認
+4. 判断が必要な変更は ios-design-review サブエージェント(/ux-check)で採点
+5. [Blocker][High]は修正して同一フローで再検証。報告にフレーム画像パスを証拠添付
+### 操作のルール
+- タップ/スワイプ前に必ず `axe describe-ui`。座標でなく accessibilityIdentifier / label でターゲット
+- 新しいインタラクティブ要素には必ず `.accessibilityIdentifier("...")` を付与
+- 新規 .swift 作成後は pbxproj 登録を必ず確認
+### 品質しきい値
+- タップ領域44×44pt未満は[High] / ヒッチ率5ms/s超は[High]・10ms/s超は[Blocker] / 本文17pt / コントラスト4.5:1
+- スワイプUI: 距離しきい値+velocity判定の両方(詳細: checklists/swipe_feel_checklist.md)
+### 人間(zDOG)に必ず残すこと
+- ハプティクスの体感・実機タッチ遅延・ジェスチャの「しっくり感」→ 実機TestFlightで確認を依頼
